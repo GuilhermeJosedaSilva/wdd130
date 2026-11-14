@@ -1,0 +1,257 @@
+:root {
+  --cor-primaria: #0b4f6c;
+  --cor-secundaria: #01baef;
+  --cor-destaque: #f58a07;
+  --cor-fundo: #f4f9fb;
+  --cor-texto: #1d2b33;
+  --cor-clara: #ffffff;
+  --cor-borda: #b8ccd4;
+  --fonte-base: Arial, Helvetica, sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  font-family: var(--fonte-base);
+  color: var(--cor-texto);
+  background-color: var(--cor-fundo);
+  line-height: 1.6;
+}
+
+main {
+  flex: 1;
+}
+
+nav a,
+footer a {
+  text-decoration: none;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding: 1rem 2rem;
+  background-color: var(--cor-primaria);
+}
+
+header > img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+header nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+}
+
+header nav a {
+  color: var(--cor-clara);
+  text-decoration: none;
+  font-weight: bold;
+  padding-bottom: 2px;
+  border-bottom: 3px solid transparent;
+}
+
+header nav a:hover {
+  color: var(--cor-secundaria);
+}
+
+header nav a.ativo {
+  color: var(--cor-secundaria);
+  border-bottom-color: var(--cor-destaque);
+}
+
+.hero {
+  position: relative;
+}
+
+.hero > img {
+  display: block;
+  width: 100%;
+  height: clamp(300px, 42vw, 480px);
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero h1 {
+  position: absolute;
+  top: 2rem;
+  left: 2rem;
+  max-width: calc(100% - 4rem);
+  color: var(--cor-clara);
+  font-size: clamp(1.5rem, 4vw, 2.75rem);
+  line-height: 1.2;
+  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.7);
+}
+
+.hero article {
+  position: absolute;
+  bottom: 2rem;
+  right: 2rem;
+  width: min(420px, calc(100% - 4rem));
+  padding: 1rem;
+  background-color: rgba(255, 255, 255, 0.92);
+  border-left: 6px solid var(--cor-destaque);
+  border-radius: 8px;
+}
+
+.hero article::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+.hero article img {
+  float: right;
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  margin-left: 1rem;
+  border-radius: 50%;
+}
+
+section {
+  max-width: 900px;
+  margin: 2.5rem auto;
+  padding: 0 1.5rem;
+}
+
+section h2 {
+  color: var(--cor-primaria);
+  margin-bottom: 0.75rem;
+}
+
+section a {
+  color: var(--cor-primaria);
+  font-weight: bold;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+label {
+  font-weight: bold;
+  margin-top: 0.5rem;
+}
+
+input,
+select,
+textarea {
+  padding: 0.6rem;
+  font-family: var(--fonte-base);
+  font-size: 1rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: 6px;
+  background-color: var(--cor-clara);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 3px solid var(--cor-secundaria);
+}
+
+button {
+  align-self: flex-start;
+  margin-top: 1rem;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  font-weight: bold;
+  color: var(--cor-clara);
+  background-color: var(--cor-destaque);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: var(--cor-primaria);
+}
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.5rem 2rem;
+  color: var(--cor-clara);
+  background-color: var(--cor-primaria);
+}
+
+.redes-sociais {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.redes-sociais a {
+  display: block;
+  text-decoration: none;
+}
+
+.redes-sociais img {
+  display: block;
+}
+
+@media (max-width: 700px) {
+  header {
+    flex-direction: column;
+    padding: 1rem;
+    text-align: center;
+  }
+
+  header nav {
+    justify-content: center;
+    gap: 0.5rem 1rem;
+  }
+
+  .hero > img {
+    height: 360px;
+  }
+
+  .hero h1 {
+    top: 1rem;
+    left: 1rem;
+    max-width: calc(100% - 2rem);
+  }
+
+  .hero article {
+    bottom: 0.75rem;
+    right: 0.75rem;
+    width: calc(100% - 1.5rem);
+    padding: 0.75rem;
+    font-size: 0.85rem;
+    line-height: 1.45;
+  }
+
+  .hero article img {
+    width: 64px;
+    height: 64px;
+    margin-left: 0.75rem;
+  }
+
+  section {
+    margin: 1.5rem auto;
+  }
+
+  footer {
+    flex-direction: column;
+    text-align: center;
+    padding: 1.25rem 1rem;
+  }
+}
