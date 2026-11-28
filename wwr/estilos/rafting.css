@@ -15,6 +15,11 @@
   box-sizing: border-box;
 }
 
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 body {
   display: flex;
   flex-direction: column;
@@ -29,9 +34,22 @@ main {
   flex: 1;
 }
 
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
 nav a,
-footer a {
+footer a,
+a.botao {
   text-decoration: none;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--cor-secundaria);
+  outline-offset: 3px;
 }
 
 header {
@@ -41,13 +59,8 @@ header {
   justify-content: space-between;
   gap: 0.75rem 1.5rem;
   padding: 1rem 2rem;
+  color: var(--cor-clara);
   background-color: var(--cor-primaria);
-}
-
-header > img {
-  display: block;
-  max-width: 100%;
-  height: auto;
 }
 
 header nav {
@@ -58,18 +71,16 @@ header nav {
 
 header nav a {
   color: var(--cor-clara);
-  text-decoration: none;
   font-weight: bold;
   padding-bottom: 2px;
-  border-bottom: 3px solid transparent;
+  border-bottom: 3px solid var(--cor-primaria);
 }
 
 header nav a:hover {
-  color: var(--cor-secundaria);
+  border-bottom-color: var(--cor-secundaria);
 }
 
 header nav a.ativo {
-  color: var(--cor-secundaria);
   border-bottom-color: var(--cor-destaque);
 }
 
@@ -78,7 +89,6 @@ header nav a.ativo {
 }
 
 .hero > img {
-  display: block;
   width: 100%;
   height: clamp(300px, 42vw, 480px);
   object-fit: cover;
@@ -90,10 +100,12 @@ header nav a.ativo {
   top: 2rem;
   left: 2rem;
   max-width: calc(100% - 4rem);
+  padding: 0.4rem 1rem;
   color: var(--cor-clara);
   font-size: clamp(1.5rem, 4vw, 2.75rem);
   line-height: 1.2;
-  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.7);
+  background-color: var(--cor-primaria);
+  border-radius: 8px;
 }
 
 .hero article {
@@ -102,7 +114,8 @@ header nav a.ativo {
   right: 2rem;
   width: min(420px, calc(100% - 4rem));
   padding: 1rem;
-  background-color: rgba(255, 255, 255, 0.92);
+  color: var(--cor-texto);
+  background-color: var(--cor-clara);
   border-left: 6px solid var(--cor-destaque);
   border-radius: 8px;
 }
@@ -138,6 +151,58 @@ section a {
   font-weight: bold;
 }
 
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
+}
+
+.galeria h2,
+.galeria > p {
+  grid-column: 1 / -1;
+}
+
+.galeria figure {
+  overflow: hidden;
+  background-color: var(--cor-clara);
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+}
+
+.galeria figure img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.galeria figcaption {
+  padding: 0.75rem 1rem;
+  font-size: 0.95rem;
+}
+
+.chamada {
+  text-align: center;
+}
+
+section a.botao,
+button {
+  padding: 0.75rem 1.5rem;
+  font-weight: bold;
+  color: var(--cor-texto);
+  background-color: var(--cor-destaque);
+  border-radius: 6px;
+}
+
+section a.botao {
+  display: inline-block;
+}
+
+section a.botao:hover,
+button:hover {
+  color: var(--cor-clara);
+  background-color: var(--cor-primaria);
+}
+
 form {
   display: flex;
   flex-direction: column;
@@ -169,18 +234,9 @@ textarea:focus {
 button {
   align-self: flex-start;
   margin-top: 1rem;
-  padding: 0.75rem 1.5rem;
   font-size: 1rem;
-  font-weight: bold;
-  color: var(--cor-clara);
-  background-color: var(--cor-destaque);
   border: none;
-  border-radius: 6px;
   cursor: pointer;
-}
-
-button:hover {
-  background-color: var(--cor-primaria);
 }
 
 footer {
@@ -197,15 +253,6 @@ footer {
 .redes-sociais {
   display: flex;
   gap: 0.75rem;
-}
-
-.redes-sociais a {
-  display: block;
-  text-decoration: none;
-}
-
-.redes-sociais img {
-  display: block;
 }
 
 @media (max-width: 700px) {
