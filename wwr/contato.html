@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fale Conosco | Correnteza Selvagem Rafting</title>
+  <meta name="description" content="Entre em contato com a Correnteza Selvagem Rafting: veja endereço, telefone, e-mail e mapa, conheça nossa equipe e envie sua dúvida pelo formulário.">
+  <meta name="author" content="Guilherme José da Silva">
+  <link rel="stylesheet" href="estilos/rafting.css">
+</head>
+<body>
+  <header>
+    <a href="index.html">
+      <img src="imagens/logo.jpg" alt="Logotipo da Correnteza Selvagem Rafting" width="180" height="60">
+    </a>
+    <nav aria-label="Menu principal">
+      <a href="index.html">Página Inicial</a>
+      <a href="sobre.html">Sobre Nós</a>
+      <a href="passeios.html">Passeios</a>
+      <a href="contato.html" class="ativo" aria-current="page">Fale Conosco</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="contato-info">
+      <h1>Fale com a Correnteza Selvagem Rafting</h1>
+      <address>
+        <p>Estrada do Rio Itajaí-Açu, s/n<br>Apiúna, Santa Catarina</p>
+        <p><a href="tel:+5547999999999">+55 47 99999-9999</a><br>
+        <a href="tel:+554730000000">+55 47 3000-0000</a></p>
+        <p><a href="mailto:contato@correntezaselvagem.com.br">contato@correntezaselvagem.com.br</a></p>
+      </address>
+    </div>
+
+    <div class="contato-corpo">
+      <iframe src="https://maps.google.com/maps?q=Api%C3%BAna%2C%20SC&amp;output=embed" title="Mapa com a localização da Correnteza Selvagem Rafting em Apiúna, Santa Catarina" width="600" height="450" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+
+      <form action="#" method="post">
+        <label for="nome">Nome</label>
+        <input type="text" id="nome" name="nome" autocomplete="name" required>
+
+        <label for="email">E-mail</label>
+        <input type="email" id="email" name="email" autocomplete="email" required>
+
+        <fieldset>
+          <legend>Propósito da mensagem</legend>
+          <div class="opcao">
+            <input type="radio" id="finalidade-geral" name="finalidade" value="consulta-geral" required>
+            <label for="finalidade-geral">Consulta Geral</label>
+          </div>
+          <div class="opcao">
+            <input type="radio" id="finalidade-reserva" name="finalidade" value="pergunta-reserva">
+            <label for="finalidade-reserva">Pergunta sobre Reserva</label>
+          </div>
+          <div class="opcao">
+            <input type="radio" id="finalidade-sugestao" name="finalidade" value="sugestao-site">
+            <label for="finalidade-sugestao">Sugestão de Site</label>
+          </div>
+        </fieldset>
+
+        <label for="mensagem" class="largo">Mensagem</label>
+        <textarea id="mensagem" name="mensagem" rows="5" class="largo" required></textarea>
+
+        <div class="opcao largo">
+          <input type="checkbox" id="newsletter" name="newsletter" value="sim">
+          <label for="newsletter">Quero receber a newsletter mensal</label>
+        </div>
+
+        <button type="submit" class="largo">Entrar em Contato!</button>
+      </form>
+    </div>
+
+    <section class="galeria equipe">
+      <h2>Estamos Aqui para Servi-lo</h2>
+
+      <figure>
+        <img src="imagens/equipe-carla.jpg" alt="Carla Menezes sorrindo enquanto rema em um bote de rafting, com colete salva-vidas vermelho" width="300" height="300" loading="lazy">
+        <figcaption>Carla Menezes<br>Guia-chefe</figcaption>
+      </figure>
+
+      <figure>
+        <img src="imagens/equipe-rafael.jpg" alt="Rafael Duarte sorrindo, de capacete e colete salva-vidas, carregando um caiaque no ombro" width="300" height="300" loading="lazy">
+        <figcaption>Rafael Duarte<br>Coordenador de segurança</figcaption>
+      </figure>
+
+      <figure>
+        <img src="imagens/equipe-juliana.jpg" alt="Juliana Prado sentada à mesa de atendimento, com um notebook ao lado" width="300" height="300" loading="lazy">
+        <figcaption>Juliana Prado<br>Atendimento e reservas</figcaption>
+      </figure>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Correnteza Selvagem Rafting - Guilherme José da Silva</p>
+    <nav class="redes-sociais" aria-label="Redes sociais">
+      <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer"><img src="imagens/icone-facebook.png" alt="Página da Correnteza Selvagem no Facebook" width="32" height="32" loading="lazy"></a>
+      <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer"><img src="imagens/icone-instagram.png" alt="Perfil da Correnteza Selvagem no Instagram" width="32" height="32" loading="lazy"></a>
+      <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer"><img src="imagens/icone-youtube.png" alt="Canal da Correnteza Selvagem no YouTube" width="32" height="32" loading="lazy"></a>
+    </nav>
+  </footer>
+</body>
+</html>
