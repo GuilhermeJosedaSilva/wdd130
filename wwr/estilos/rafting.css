@@ -10,6 +10,7 @@
   --fonte-base: Arial, Helvetica, sans-serif;
 }
 
+/* RESET */
 * {
   margin: 0;
   padding: 0;
@@ -19,6 +20,10 @@
 *::before,
 *::after {
   box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
@@ -64,8 +69,14 @@ header {
   background-color: var(--cor-primaria);
 }
 
-header > a {
+.logo {
   grid-area: logo;
+}
+
+.logo h1 {
+  color: var(--cor-clara);
+  font-size: 1.8rem;
+  line-height: 1.2;
 }
 
 header nav {
@@ -88,6 +99,7 @@ header nav a {
   color: var(--cor-primaria);
   background-color: var(--cor-clara);
   border: 1px solid var(--cor-borda);
+  transition: 0.3s ease;
 }
 
 header nav a + a {
@@ -106,58 +118,56 @@ header nav a.ativo {
 
 .hero {
   position: relative;
-}
-
-.hero > img {
-  width: 100%;
-  height: clamp(300px, 36vw, 440px);
-  object-fit: cover;
-  object-position: center;
-}
-
-.hero h1 {
-  position: absolute;
-  top: 1.5rem;
-  left: 50%;
-  transform: translateX(-50%);
-  width: max-content;
-  max-width: calc(100% - 2rem);
-  padding: 0.4rem 1rem;
-  text-align: center;
-  color: var(--cor-clara);
-  font-size: clamp(1.5rem, 4vw, 2.5rem);
-  line-height: 1.2;
-  background-color: var(--cor-primaria);
-  border-radius: 8px;
-}
-
-.hero article {
-  position: absolute;
-  top: 58%;
-  left: 50%;
-  transform: translate(-50%, -50%);
+  min-height: 430px;
   display: flex;
   align-items: center;
-  gap: 1rem;
-  width: min(1000px, calc(100% - 4rem));
-  padding: 1rem;
-  color: var(--cor-texto);
-  background-color: var(--cor-clara);
+  justify-content: center;
+  padding: 3rem 2rem;
+  background:
+    linear-gradient(
+      rgba(4, 35, 50, 0.48),
+      rgba(4, 35, 50, 0.65)
+    ),
+    url("../imagens/galeria-corredeira.jpg") center/cover no-repeat;
+}
+
+.hero-conteudo {
+  width: min(750px, 100%);
+  padding: 2.5rem;
+  text-align: center;
+  color: var(--cor-clara);
+  background-color: rgba(11, 79, 108, 0.86);
   border-left: 6px solid var(--cor-destaque);
-  border-radius: 8px;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
 }
 
-.hero article p {
-  flex: 1;
+.hero-conteudo h2 {
+  color: var(--cor-clara);
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  line-height: 1.2;
+  margin-bottom: 1rem;
 }
 
-.hero article img {
-  order: 2;
-  flex-shrink: 0;
-  width: 90px;
-  height: 130px;
-  object-fit: cover;
+.hero-conteudo p {
+  max-width: 600px;
+  margin: 0 auto 1.5rem;
+  font-size: 1.1rem;
+}
+
+.hero-conteudo .botao {
+  display: inline-block;
+  padding: 0.85rem 1.5rem;
+  color: var(--cor-texto);
+  background-color: var(--cor-destaque);
   border-radius: 6px;
+  font-weight: bold;
+  transition: 0.3s ease;
+}
+
+.hero-conteudo .botao:hover {
+  color: var(--cor-clara);
+  background-color: var(--cor-secundaria);
 }
 
 section {
@@ -181,35 +191,109 @@ section a {
   font-weight: bold;
 }
 
-.historia {
-  display: grid;
-  grid-template-columns: 1fr minmax(180px, 300px) 1fr;
-  gap: 1.5rem;
-  align-items: center;
+body.pagina-inicial .historia {
+  display: block;
+  text-align: center;
   background-color: var(--cor-suave);
 }
 
-.historia h2 {
-  grid-column: 1 / -1;
-  margin-bottom: 0;
+body.pagina-inicial .historia h2 {
+  margin-bottom: 1rem;
 }
 
-.historia img {
-  width: 100%;
-  aspect-ratio: 3 / 2;
-  object-fit: cover;
-  border-radius: 6px;
+body.pagina-inicial .historia p {
+  max-width: 850px;
+  margin: 0 auto 1rem;
+}
+
+.diferenciais {
+  text-align: center;
+}
+
+.diferenciais .cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.diferenciais .card {
+  padding: 1.5rem;
+  text-align: center;
+  background-color: var(--cor-suave);
+  border: 1px solid var(--cor-borda);
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(11, 79, 108, 0.10);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.diferenciais .card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(11, 79, 108, 0.18);
+}
+
+.diferenciais .card h3 {
+  margin-bottom: 0.75rem;
+  color: var(--cor-primaria);
 }
 
 .galeria {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 1rem;
+  display: block;
+  scroll-margin-top: 20px;
 }
 
 .galeria h2 {
-  grid-column: 1 / -1;
-  margin-bottom: 0;
+  margin-bottom: 0.5rem;
+}
+
+.galeria .subtitulo {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.galeria .cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.galeria .card {
+  overflow: hidden;
+  background-color: var(--cor-clara);
+  border: 1px solid var(--cor-borda);
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(11, 79, 108, 0.10);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.galeria .card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(11, 79, 108, 0.18);
+}
+
+.galeria .passeio img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.card-conteudo {
+  padding: 1.25rem;
+  text-align: center;
+}
+
+.card-conteudo h3 {
+  margin-bottom: 0.75rem;
+  color: var(--cor-primaria);
+}
+
+.card-conteudo p {
+  margin-bottom: 1.25rem;
+}
+
+.card-conteudo .botao {
+  display: inline-block;
 }
 
 .galeria figure {
@@ -229,10 +313,6 @@ section a {
   font-size: 0.9rem;
 }
 
-.chamada {
-  text-align: center;
-}
-
 section a.botao,
 button {
   padding: 0.75rem 1.5rem;
@@ -240,6 +320,7 @@ button {
   color: var(--cor-texto);
   background-color: var(--cor-destaque);
   border-radius: 6px;
+  transition: 0.3s ease;
 }
 
 section a.botao {
@@ -250,6 +331,16 @@ section a.botao:hover,
 button:hover {
   color: var(--cor-clara);
   background-color: var(--cor-primaria);
+}
+
+.chamada {
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  background-color: var(--cor-suave);
+}
+
+.chamada p {
+  margin-bottom: 1.5rem;
 }
 
 form {
@@ -304,11 +395,79 @@ footer p {
   text-align: center;
 }
 
+footer a {
+  color: var(--cor-clara);
+}
+
 .redes-sociais {
   display: flex;
   flex-direction: row;
   gap: 0.75rem;
   margin-left: auto;
+}
+
+.sobre-banner {
+  padding: 4rem 2rem;
+  text-align: center;
+  color: var(--cor-clara);
+  background:
+    linear-gradient(
+      rgba(11, 79, 108, 0.78),
+      rgba(11, 79, 108, 0.78)
+    ),
+    url("../imagens/galeria-corredeira.jpg") center/cover no-repeat;
+}
+
+.sobre-banner h2 {
+  color: var(--cor-clara);
+  font-size: clamp(2rem, 5vw, 3rem);
+}
+
+.sobre-banner p {
+  font-size: 1.1rem;
+}
+
+.sobre-historia {
+  display: block;
+  text-align: center;
+  background-color: var(--cor-suave);
+}
+
+.sobre-historia p {
+  max-width: 850px;
+  margin: 0 auto 1rem;
+}
+
+.sobre-valores {
+  display: block;
+}
+
+.sobre-valores .cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.sobre-valores .card {
+  padding: 1.5rem;
+  text-align: center;
+  background-color: var(--cor-suave);
+  border: 1px solid var(--cor-borda);
+  border-radius: 10px;
+}
+
+.sobre-valores .card h3 {
+  color: var(--cor-primaria);
+  margin-bottom: 0.75rem;
+}
+
+.sobre-convite {
+  text-align: center;
+  background-color: var(--cor-suave);
+}
+
+.sobre-convite p {
+  margin-bottom: 1.5rem;
 }
 
 .contato-info,
@@ -430,6 +589,7 @@ textarea {
 }
 
 @media (max-width: 700px) {
+
   header {
     grid-template-columns: 1fr;
     grid-template-areas:
@@ -445,27 +605,21 @@ textarea {
     width: 100%;
   }
 
-  .hero > img {
-    height: 360px;
+  .logo h1 {
+    font-size: 1.5rem;
   }
 
-  .hero h1 {
-    top: 1rem;
+  .hero {
+    min-height: 380px;
+    padding: 1.5rem;
   }
 
-  .hero article {
-    top: auto;
-    bottom: 0.75rem;
-    transform: translateX(-50%);
-    width: calc(100% - 1.5rem);
-    padding: 0.75rem;
-    font-size: 0.85rem;
-    line-height: 1.45;
+  .hero-conteudo {
+    padding: 1.5rem;
   }
 
-  .hero article img {
-    width: 56px;
-    height: 84px;
+  .hero-conteudo h2 {
+    font-size: 2rem;
   }
 
   section {
@@ -474,12 +628,18 @@ textarea {
     padding: 1rem;
   }
 
-  .historia {
+  body.pagina-inicial .historia {
+    display: block;
+  }
+
+  .diferenciais .cards,
+  .galeria .cards,
+  .sobre-valores .cards {
     grid-template-columns: 1fr;
   }
 
-  .galeria {
-    grid-template-columns: repeat(2, 1fr);
+  .galeria .passeio img {
+    height: 230px;
   }
 
   .equipe {
@@ -500,6 +660,10 @@ textarea {
   }
 
   .contato-corpo form {
+    grid-template-columns: 1fr;
+  }
+
+  .sobre-valores .cards {
     grid-template-columns: 1fr;
   }
 
